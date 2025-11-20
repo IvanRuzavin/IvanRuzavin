@@ -65,7 +65,7 @@
   - TM4C123x, TM4C129x, MSPM0Lx, MSPM0Cx, MSPM0Gx MCU Families
 
 🔹 My expertise covers peripherals like **I2C**, **SPI**, **UART**, **ADC**, **PWM**, **USB**, **Ethernet**, **CAN**, and advanced modules like **VGA** and **HDMI** for personal projects.  
-🔹 I'm experienced both in **Bare-Metal** and **Enbedded Linux** programming
+🔹 I'm experienced both in **Bare-Metal** and **Embedded Linux** programming
 
 **Notable Contributions**
 - 💻 [CycloneTCP Ethernet Support](https://github.com/MikroElektronika/mikrosdk_v2/tree/master/thirdparty/ethernet) — seamless embedded networking
