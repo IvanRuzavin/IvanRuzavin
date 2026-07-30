@@ -1,7 +1,7 @@
 # 👋 Hi, I'm **Ivan Ruzavin**
 
-💡 **Embedded Software Engineer** at [MikroE](https://www.mikroe.com)  
-⚙️ Specializing in **SDK design**, **peripheral drivers**, and **microcontroller firmware**  
+💡 **Embedded Software Engineer** at [MikroE](https://www.mikroe.com)
+⚙️ Specializing in **SDK design**, **peripheral drivers**, and **microcontroller firmware**
 
 ---
 
@@ -21,6 +21,9 @@
   </span>
   <span style="display:inline-block; text-align:center; margin:10px; vertical-align:top;">
     <img src="vendors/toshiba.png" style="width:160px;">
+  </span>
+  <span style="display:inline-block; text-align:center; margin:10px; vertical-align:top;">
+    <img src="vendors/adi.png" style="width:160px;">
   </span>
 </div>
 <div align="center">
@@ -56,23 +59,25 @@
 - GigaDevice
   - GD32VF103 MCU Family
 - TOSHIBA
-  - TMPM4 and TMPM3 MCU Families
+  - TMPM4K, TMPM4L and TMPM3 MCU Families
 - Infineon Techologies
   - PSoC 4, FM0, FM3, FM4 MCU Families
 - Nuvoton
   - M02x, M04x, M05x, M09x, M2x, M4x, MINI, Nano, NUC MCU Families
 - Texas Instuments
   - TM4C123x, TM4C129x, MSPM0Lx, MSPM0Cx, MSPM0Gx MCU Families
+- Analog Devices
+  - MAX32690
 
-🔹 My expertise covers peripherals like **I2C**, **SPI**, **UART**, **ADC**, **PWM**, **USB**, **Ethernet**, **CAN**, and advanced modules like **VGA** and **HDMI** for personal projects.  
-🔹 I'm experienced both in **Bare-Metal** and **Enbedded Linux** programming
+🔹 My expertise covers peripherals like **I2C**, **SPI**, **UART**, **ADC**, **PWM**, **USB**, **Ethernet**, **CAN**, and advanced modules like **VGA** and **HDMI** for personal projects.
+🔹 I'm experienced in **Bare-Metal**, **RTOS** and **Enbedded Linux** programming
 
 **Notable Contributions**
+- 🏗️ Contributions to [mikroSDK](https://github.com/MikroElektronika/mikrosdk_v2) and [CORE packages](https://github.com/MikroElektronika/core_packages)
 - 💻 [CycloneTCP Ethernet Support](https://github.com/MikroElektronika/mikrosdk_v2/tree/master/thirdparty/ethernet) — seamless embedded networking
 - 🚗 Multi-architecture **CAN protocol support**
 - ⚡ High-performance **DMA integration** for fast data transfer
 - 🔌 [TinyUSB stack support](https://github.com/MikroElektronika/mikrosdk_v2/tree/master/thirdparty/usb) — USB device capabilities across MCUs
-- 🏗️ Contributions to [mikroSDK](https://github.com/MikroElektronika/mikrosdk_v2) and [CORE packages](https://github.com/MikroElektronika/core_packages)
 
 ---
 
@@ -96,7 +101,7 @@
 - RISC-V
 - PIC Cortexes
   - PIC18, PIC24, dsPIC, PIC32
- 
+
 ---
 
 ### Compilers:
@@ -116,6 +121,9 @@
   <span style="display:inline-block; text-align:center; margin:10px; vertical-align:top;">
     <img src="compilers/riscv-gnu.png" style="width:100px;">
   </span>
+  <span style="display:inline-block; text-align:center; margin:10px; vertical-align:top;">
+    <img src="compilers/rl78.png" style="width:100px;">
+  </span>
 </div>
 
 - GCC for ARM
@@ -123,6 +131,7 @@
 - MikroC Compilers
 - Clang Compiler
 - GCC for RISC-V
+- Renesas RL78 Compiler
 
 ---
 
@@ -170,11 +179,14 @@
 - Python
 - Rust
 
+---
+
 **Specialties:**
 - Embedded C & C++
 - Low-level hardware interfacing
 - Peripheral driver development
 - SDK architecture and cross-platform HALs
+- Python automations
 
 ---
 
