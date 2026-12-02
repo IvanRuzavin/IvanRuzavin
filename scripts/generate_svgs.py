@@ -18,6 +18,7 @@ import argparse
 import base64
 import datetime as dt
 import math
+import os
 import random
 import struct
 import subprocess
@@ -663,6 +664,224 @@ def divider(P: dict) -> str:
 
 
 # --------------------------------------------------------------------------
+# 8. GitHub data (contribution calendar + star counts), Action only
+# --------------------------------------------------------------------------
+GITHUB_USER = "IvanRuzavin"
+
+# Featured repo cards. {vendors}/{mcus} are filled from core_packages data.
+FEATURED = [
+    dict(key="mikrosdk", slug="MikroElektronika/mikrosdk_v2", title="mikroSDK v2", icon="layers",
+         lang=("C", "#555555"), tags=["HAL", "drivers", "middleware"], stars=82, forks=49,
+         desc="Cross-vendor SDK behind NECTO Studio. One HAL and driver layer for every MikroE "
+              "board, with TinyUSB, CycloneTCP, CAN and DMA support."),
+    dict(key="core", slug="MikroElektronika/core_packages", title="CORE packages", icon="chip",
+         lang=("C", "#555555"), tags=["startup", "linker", "CMake"], stars=4, forks=2,
+         desc="Startup code, linker scripts, system libraries and CMake toolchains for {mcus} MCUs "
+              "from {vendors} vendors. Built first in every NECTO project."),
+    dict(key="vision", slug="IvanRuzavin/Computer_Vision", title="Computer Vision", icon="eye",
+         lang=("Jupyter Notebook", "#DA5B0B"), tags=["Jetson", "YOLO11", "depth"], stars=0, forks=0,
+         desc="Live object detection with distance estimation from one USB camera on a Jetson "
+              "Orin Nano: Depth Anything V2 against pinhole geometry."),
+    dict(key="graphics", slug="IvanRuzavin/Computer_Graphics", title="Computer Graphics", icon="cube",
+         lang=("Java", "#B07219"), tags=["OpenGL", "JOGL", "3D"], stars=0, forks=0,
+         desc="3D OpenGL model of the UNI-DS board with MCU cards, TFT displays and Click boards, "
+              "built from pure geometry with no textures."),
+]
+
+
+def github_fetch(token: str) -> dict:
+    """Contribution calendar of GITHUB_USER and star/fork counts of FEATURED repos (GraphQL)."""
+    import json
+    import urllib.request
+
+    repos = "".join(
+        f'r{i}: repository(owner: "{r["slug"].split("/")[0]}", name: "{r["slug"].split("/")[1]}")'
+        "{ stargazerCount forkCount }"
+        for i, r in enumerate(FEATURED)
+    )
+    query = (
+        f'{{ user(login: "{GITHUB_USER}") {{ contributionsCollection {{ contributionCalendar {{'
+        f" totalContributions weeks {{ contributionDays {{ date contributionCount }} }} }} }} }} {repos} }}"
+    )
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": query}).encode(),
+        headers={"Authorization": f"bearer {token}", "User-Agent": "profile-svg-generator"},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        payload = json.load(resp)
+    if "errors" in payload:
+        raise RuntimeError(payload["errors"])
+    d = payload["data"]
+    cal = d["user"]["contributionsCollection"]["contributionCalendar"]
+    days = [(x["date"], x["contributionCount"]) for w in cal["weeks"] for x in w["contributionDays"]]
+    # complete weeks only, so the chart does not end in a fake dip for the current week
+    weeks = [
+        (w["contributionDays"][0]["date"], sum(x["contributionCount"] for x in w["contributionDays"]))
+        for w in cal["weeks"] if len(w["contributionDays"]) == 7
+    ]
+    stars = {
+        r["key"]: (d[f"r{i}"]["stargazerCount"], d[f"r{i}"]["forkCount"])
+        for i, r in enumerate(FEATURED) if d.get(f"r{i}")
+    }
+    return {"days": days, "weeks": weeks, "total": cal["totalContributions"], "stars": stars}
+
+
+def activity(gh: dict, P: dict) -> str:
+    W, H = 1240, 300
+    days = gh["days"]
+    counts = [c for _, c in days]
+    # streaks (today may still be empty: the current streak then counts up to yesterday)
+    longest = run = 0
+    for c in counts:
+        run = run + 1 if c else 0
+        longest = max(longest, run)
+    current, i = 0, len(counts) - 1
+    if i >= 0 and counts[i] == 0:
+        i -= 1
+    while i >= 0 and counts[i]:
+        current += 1
+        i -= 1
+    best_date, best = max(days, key=lambda x: x[1])
+    week_dates = [d for d, _ in gh["weeks"]]
+    weeks = [c for _, c in gh["weeks"]]
+
+    stats = [
+        (f"{gh['total']:,}", "contributions this year"),
+        (str(current), "day current streak"),
+        (str(longest), "day longest streak"),
+        (str(best), f"best day · {dt.date.fromisoformat(best_date):%d %b}"),
+    ]
+    out = []
+    sw = W / len(stats)
+    for k, (num, label) in enumerate(stats):
+        x = sw * k + sw / 2
+        out.append(text(x, 44, num, 30, P["accent_text"], SANS, 800, "middle"))
+        out.append(text(x, 66, label.upper(), 10.5, P["muted"], MONO, 600, "middle", 'letter-spacing="1.2"'))
+
+    x0, x1, y0, y1 = 40, W - 20, 100, H - 34
+    top = max(weeks) or 1
+    for g in range(4):  # grid
+        y = y1 - (y1 - y0) * g / 3
+        out.append(f'<line x1="{x0}" y1="{y:.0f}" x2="{x1}" y2="{y:.0f}" stroke="{P["faint"]}" stroke-dasharray="2 6"/>')
+        out.append(text(x0 - 8, y + 4, str(round(top * g / 3)), 10, P["muted"], MONO, 500, "end"))
+    n = len(weeks)
+    pts = [(x0 + (x1 - x0) * k / max(n - 1, 1), y1 - (y1 - y0) * v / top) for k, v in enumerate(weeks)]
+    line = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    area = line + f" L{pts[-1][0]:.1f},{y1} L{pts[0][0]:.1f},{y1} Z"
+    length = int(sum(math.dist(pts[k], pts[k + 1]) for k in range(n - 1))) + 10
+    out.insert(0, f"""<defs><linearGradient id="fillG" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="{P['accent']}" stop-opacity="0.35"/><stop offset="1" stop-color="{P['accent']}" stop-opacity="0"/></linearGradient></defs>""")
+    out.append(
+        f'<path d="{area}" fill="url(#fillG)" opacity="0"><animate attributeName="opacity" values="0;1" '
+        f'begin="1.2s" dur="1s" fill="freeze"/></path>'
+    )
+    out.append(
+        f'<path d="{line}" fill="none" stroke="{P["accent"]}" stroke-width="2.5" stroke-linejoin="round" '
+        f'stroke-dasharray="{length}" stroke-dashoffset="{length}"><animate attributeName="stroke-dashoffset" '
+        f'values="{length};0" dur="2s" fill="freeze"/></path>'
+    )
+    lx, ly = pts[-1]
+    out.append(
+        f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="4" fill="{P["accent"]}"/>'
+        f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="4" fill="none" stroke="{P["accent"]}" stroke-width="2">'
+        f'<animate attributeName="r" values="4;14" dur="1.8s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="1;0" dur="1.8s" repeatCount="indefinite"/></circle>'
+    )
+    last_month = dt.date.fromisoformat(week_dates[0]).month
+    for k, ds in enumerate(week_dates):
+        d = dt.date.fromisoformat(ds)
+        if d.month != last_month:  # label each month at its first full week
+            last_month = d.month
+            out.append(text(pts[k][0], H - 12, f"{d:%b}".upper(), 10, P["muted"], MONO, 600, "middle"))
+    return svg(W, H, "".join(out), "GitHub activity over the last year")
+
+
+def wrap(s: str, size: float, width: float) -> list[str]:
+    lines, cur = [], ""
+    for word in s.split():
+        trial = f"{cur} {word}".strip()
+        if len(trial) * size * 0.54 > width and cur:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = trial
+    return lines + [cur] if cur else lines
+
+
+def card_icon(kind: str, x: float, y: float, P: dict) -> str:
+    a = P["accent"]
+    if kind == "layers":
+        return "".join(
+            f'<path d="M{x} {y+k*9-10} l18 -9 l18 9 l-18 9 z" transform="translate(-18 0)" fill="none" stroke="{a}" '
+            f'stroke-width="1.8" stroke-linejoin="round"><animate attributeName="opacity" values="0.35;1;0.35" '
+            f'dur="2.4s" begin="{k*0.4}s" repeatCount="indefinite"/></path>'
+            for k in range(3)
+        )
+    if kind == "chip":
+        pins = "".join(
+            f'<line x1="{x-10+k*10}" y1="{y-20}" x2="{x-10+k*10}" y2="{y-14}" stroke="{a}" stroke-width="2"/>'
+            f'<line x1="{x-10+k*10}" y1="{y+14}" x2="{x-10+k*10}" y2="{y+20}" stroke="{a}" stroke-width="2"/>'
+            f'<line x1="{x-20}" y1="{y-10+k*10}" x2="{x-14}" y2="{y-10+k*10}" stroke="{a}" stroke-width="2"/>'
+            f'<line x1="{x+14}" y1="{y-10+k*10}" x2="{x+20}" y2="{y-10+k*10}" stroke="{a}" stroke-width="2"/>'
+            for k in range(3)
+        )
+        return pins + (
+            f'<rect x="{x-14}" y="{y-14}" width="28" height="28" rx="4" fill="none" stroke="{a}" stroke-width="2"/>'
+            f'<rect x="{x-6}" y="{y-6}" width="12" height="12" rx="2" fill="{a}">'
+            f'<animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></rect>'
+        )
+    if kind == "eye":
+        return (
+            f'<path d="M{x-22} {y} Q{x} {y-20} {x+22} {y} Q{x} {y+20} {x-22} {y} z" fill="none" stroke="{a}" stroke-width="2"/>'
+            f'<circle cx="{x}" cy="{y}" r="6" fill="{a}"><animate attributeName="cx" '
+            f'values="{x-7};{x+7};{x-7}" dur="3s" repeatCount="indefinite"/></circle>'
+        )
+    # cube
+    return (
+        f'<g fill="none" stroke="{a}" stroke-width="2" stroke-linejoin="round">'
+        f'<path d="M{x} {y-20} L{x+18} {y-10} L{x+18} {y+10} L{x} {y+20} L{x-18} {y+10} L{x-18} {y-10} Z"/>'
+        f'<path d="M{x-18} {y-10} L{x} {y} L{x+18} {y-10} M{x} {y} L{x} {y+20}"/>'
+        f'<animateTransform attributeName="transform" type="rotate" values="0 {x} {y};-8 {x} {y};8 {x} {y};0 {x} {y}" '
+        f'dur="5s" repeatCount="indefinite"/></g>'
+    )
+
+
+def repo_card(spec: dict, data: dict, stars: dict, P: dict) -> str:
+    W, H = 600, 200
+    owner, name = spec["slug"].split("/")
+    desc = spec["desc"].format(vendors=len(data["vendors"]), mcus=kfmt(data["mcus"]))
+    star, fork = stars.get(spec["key"], (spec["stars"], spec["forks"]))
+    out = [
+        f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="14" fill="{P["panel2"]}" stroke="{P["border"]}"/>',
+        f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="14" fill="none" stroke="{P["accent"]}" '
+        f'stroke-width="1.5" stroke-dasharray="90 {2*(W+H)}" opacity="0.8">'
+        f'<animate attributeName="stroke-dashoffset" values="0;-{2*(W+H)}" dur="9s" repeatCount="indefinite"/></rect>',
+        f'<rect x="24" y="1" width="44" height="3" rx="1.5" fill="{P["accent"]}"/>',
+        text(26, 38, f"{owner} /", 13, P["muted"], MONO, 500),
+        text(26, 64, spec["title"], 22, P["fg"], SANS, 800),
+        card_icon(spec["icon"], W - 52, 50, P),
+    ]
+    for k, line in enumerate(wrap(desc, 14, W - 60)[:3]):
+        out.append(text(26, 96 + 21 * k, line, 14, P["muted"], SANS, 400))
+    y = H - 26
+    lang, color = spec["lang"]
+    out.append(f'<circle cx="32" cy="{y-4}" r="6" fill="{color}"/>')
+    out.append(text(44, y, lang, 12.5, P["fg"], SANS, 500))
+    x = 44 + len(lang) * 12.5 * 0.55 + 18
+    for tag in spec["tags"]:
+        w = mono_w(tag, 11) + 16
+        out.append(
+            f'<rect x="{x:.1f}" y="{y-16}" width="{w:.1f}" height="21" rx="10.5" fill="none" stroke="{P["border"]}"/>'
+            + text(x + w / 2, y - 1.5, tag, 11, P["muted"], MONO, 500, "middle")
+        )
+        x += w + 6
+    if star or fork:
+        out.append(text(W - 26, y, f"★ {star}   ⑂ {fork}", 13, P["muted"], MONO, 600, "end"))
+    return svg(W, H, "".join(out), f"{owner}/{name}: {desc}")
+
+
+# --------------------------------------------------------------------------
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--core-packages", required=True, type=Path, help="path to a core_packages git checkout")
@@ -671,7 +890,20 @@ def main() -> None:
 
     data = collect(args.core_packages)
     args.out.mkdir(parents=True, exist_ok=True)
+
+    # GitHub data needs a token (the Action passes GITHUB_TOKEN). Without one the
+    # activity SVG is left as it is and cards use the fallback star counts above.
+    token = os.environ.get("GITHUB_TOKEN")
+    gh = github_fetch(token) if token else None
+    if not gh:
+        print("GITHUB_TOKEN not set: activity SVG skipped, cards use fallback star counts")
+
     for theme, P in PALETTES.items():
+        for spec in FEATURED:
+            card = repo_card(spec, data, gh["stars"] if gh else {}, P)
+            (args.out / f"repo_{spec['key']}_{theme}.svg").write_text(card, encoding="utf-8")
+        if gh:
+            (args.out / f"activity_{theme}.svg").write_text(activity(gh, P), encoding="utf-8")
         files = {
             "header": header(P),
             "orbit": orbit(data, P),

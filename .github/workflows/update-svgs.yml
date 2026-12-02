@@ -2,11 +2,11 @@ name: Update profile SVGs
 
 on:
   schedule:
-    - cron: "0 5 * * 1"   # Mondays 05:00 UTC
+    - cron: "0 5 * * *"   # daily 05:00 UTC (activity chart + core_packages numbers)
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/generate_svgs.py"]
+    paths: ["scripts/generate_svgs.py", ".github/workflows/update-svgs.yml"]
 
 permissions:
   contents: write
@@ -28,6 +28,8 @@ jobs:
             https://github.com/MikroElektronika/core_packages.git "$RUNNER_TEMP/core_packages"
 
       - name: Generate SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # contribution calendar + star counts
         run: python scripts/generate_svgs.py --core-packages "$RUNNER_TEMP/core_packages"
 
       - name: Commit if changed
@@ -35,4 +37,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
-          git diff --cached --quiet || { git commit -m "Update profile SVGs from core_packages"; git push; }
+          git diff --cached --quiet || { git commit -m "Update profile SVGs"; git push; }

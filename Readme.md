@@ -152,47 +152,24 @@ At [MikroE](https://www.mikroe.com) I work on [mikroSDK](https://github.com/Mikr
 
 ## 📌 Featured Work
 
-<table>
-<tr>
-<td width="50%" valign="top">
+<div align="center">
 
-**[mikroSDK v2](https://github.com/MikroElektronika/mikrosdk_v2)**<br>
-<sub>Cross-vendor SDK behind NECTO Studio. HAL, drivers, TinyUSB, CycloneTCP, CAN, DMA.</sub>
+<a href="https://github.com/MikroElektronika/mikrosdk_v2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_mikrosdk_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_mikrosdk_light.svg"><img src="assets/repo_mikrosdk_dark.svg" width="49%" alt="mikroSDK v2"></picture></a>
+<a href="https://github.com/MikroElektronika/core_packages"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_core_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_core_light.svg"><img src="assets/repo_core_dark.svg" width="49%" alt="CORE packages"></picture></a>
+<a href="https://github.com/IvanRuzavin/Computer_Vision"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_vision_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_vision_light.svg"><img src="assets/repo_vision_dark.svg" width="49%" alt="Computer Vision"></picture></a>
+<a href="https://github.com/IvanRuzavin/Computer_Graphics"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_graphics_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_graphics_light.svg"><img src="assets/repo_graphics_dark.svg" width="49%" alt="Computer Graphics"></picture></a>
 
-</td>
-<td width="50%" valign="top">
-
-**[CORE packages](https://github.com/MikroElektronika/core_packages)**<br>
-<sub>Startup, linker scripts, system libraries and CMake for 12k+ MCUs across 22 vendors.</sub>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**[Rusty MikroBUS](https://github.com/IvanRuzavin/Rusty_MikroBUS)**<br>
-<sub>VS Code extension + managed C/Rust environments driven by mikroSDK hardware data.</sub>
-
-</td>
-<td width="50%" valign="top">
-
-**[NECTO SDK in Rust](https://github.com/IvanRuzavin/NECTO_SDK_Rust)**<br>
-<sub>mikroBUS-complete embedded Rust SDK for STM32F2/F4/F7/L1.</sub>
-
-</td>
-</tr>
-</table>
+</div>
 
 ## 📊 Activity
 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=IvanRuzavin&theme=dark&hide_border=true&background=00000000&ring=CCEF00&fire=FF4E15&currStreakLabel=CCEF00">
-  <img src="https://streak-stats.demolab.com?user=IvanRuzavin&theme=default&hide_border=true&background=00000000&ring=9BC400&fire=FF4E15&currStreakLabel=5C7400" alt="GitHub streak">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity_light.svg">
+  <img src="assets/activity_dark.svg" width="100%" alt="Contributions over the last year, with current and longest streak">
 </picture>
-
-[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=IvanRuzavin&theme=github-compact&hide_border=true&color=CCEF00&line=CCEF00&point=FFFFFF&area=true)](https://github.com/ashutosh00710/github-readme-activity-graph)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IvanRuzavin/IvanRuzavin/output/snake-dark.svg">
