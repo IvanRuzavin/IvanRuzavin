@@ -678,6 +678,22 @@ FEATURED = [
          lang=("C", "#555555"), tags=["startup", "linker", "CMake"], stars=4, forks=2,
          desc="Startup code, linker scripts, system libraries and CMake toolchains for {mcus} MCUs "
               "from {vendors} vendors. Built first in every NECTO project."),
+    dict(key="digiframe", slug="IvanRuzavin/SoVa_DigiFrame", title="SoVa DigiFrame", icon="matrix",
+         lang=("C", "#555555"), tags=["Zephyr", "RA8D2", "dual-core"], stars=0, forks=0,
+         desc="64x64 LED matrix clock on a dual-core Renesas RA8D2: display on the Cortex-M85, Wi-Fi "
+              "on the Cortex-M33. Controlled from Telegram and my Android app."),
+    dict(key="voice", slug="IvanRuzavin/VoiceCommander", title="VoiceCommander", icon="wave",
+         lang=("C", "#555555"), tags=["RA8M1", "Helium", "keyword CNN"], stars=0, forks=0,
+         desc="Offline Russian voice assistant on a Renesas RA8M1: a small neural network listens on "
+              "the Cortex-M85, answers aloud and controls the DigiFrame."),
+    dict(key="zephyr", slug="IvanRuzavin/Clickable_Zephyr", title="Clickable Zephyr", icon="socket",
+         lang=("C", "#555555"), tags=["Zephyr", "mikroSDK", "devicetree"], stars=0, forks=0,
+         desc="Runs unmodified mikroSDK Click board libraries on Zephyr RTOS through a thin "
+              "compatibility layer, with board definitions generated from mikroSDK."),
+    dict(key="sova", slug="IvanRuzavin/SoVa_Mobile_App", title="SoVa App", icon="phone",
+         lang=("Kotlin", "#A97BFF"), tags=["Compose", "Firebase", "Health Connect"], stars=0, forks=0,
+         desc="Android app for two: chat, a shared shopping list, sport and nutrition tracking, and "
+              "a remote control for the DigiFrame."),
     dict(key="vision", slug="IvanRuzavin/Computer_Vision", title="Computer Vision", icon="eye",
          lang=("Jupyter Notebook", "#DA5B0B"), tags=["Jetson", "YOLO11", "depth"], stars=0, forks=0,
          desc="Live object detection with distance estimation from one USB camera on a Jetson "
@@ -836,6 +852,35 @@ def card_icon(kind: str, x: float, y: float, P: dict) -> str:
             f'<path d="M{x-22} {y} Q{x} {y-20} {x+22} {y} Q{x} {y+20} {x-22} {y} z" fill="none" stroke="{a}" stroke-width="2"/>'
             f'<circle cx="{x}" cy="{y}" r="6" fill="{a}"><animate attributeName="cx" '
             f'values="{x-7};{x+7};{x-7}" dur="3s" repeatCount="indefinite"/></circle>'
+        )
+    if kind == "matrix":
+        return "".join(
+            f'<circle cx="{x-15+c*10}" cy="{y-15+r*10}" r="3.4" fill="{a}"><animate attributeName="opacity" '
+            f'values="0.2;1;0.2" dur="2.4s" begin="{(r+c)*0.2:.1f}s" repeatCount="indefinite"/></circle>'
+            for r in range(4) for c in range(4)
+        )
+    if kind == "wave":
+        return "".join(
+            f'<line x1="{x-18+k*9}" x2="{x-18+k*9}" y1="{y-h}" y2="{y+h}" stroke="{a}" stroke-width="3" stroke-linecap="round">'
+            f'<animate attributeName="y1" values="{y-h};{y-4};{y-h}" dur="1.2s" begin="{k*0.15:.2f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="y2" values="{y+h};{y+4};{y+h}" dur="1.2s" begin="{k*0.15:.2f}s" repeatCount="indefinite"/></line>'
+            for k, h in enumerate((8, 15, 20, 13, 7))
+        )
+    if kind == "socket":        # two rows of mikroBUS pins
+        return (
+            f'<rect x="{x-16}" y="{y-20}" width="32" height="40" rx="4" fill="none" stroke="{a}" stroke-width="2"/>'
+            + "".join(
+                f'<rect x="{x+side}" y="{y-15+k*8}" width="5" height="5" fill="{a}"><animate attributeName="opacity" '
+                f'values="0.3;1;0.3" dur="2s" begin="{k*0.25}s" repeatCount="indefinite"/></rect>'
+                for side in (-11, 6) for k in range(4)
+            )
+        )
+    if kind == "phone":
+        return (
+            f'<rect x="{x-12}" y="{y-21}" width="24" height="42" rx="5" fill="none" stroke="{a}" stroke-width="2"/>'
+            f'<line x1="{x-3}" y1="{y+16}" x2="{x+3}" y2="{y+16}" stroke="{a}" stroke-width="2" stroke-linecap="round"/>'
+            f'<path d="M{x} {y+4} l-6 -6 a3.6 3.6 0 0 1 6 -4 a3.6 3.6 0 0 1 6 4 z" fill="{a}"><animate attributeName="opacity" '
+            f'values="0.4;1;0.4" dur="1.6s" repeatCount="indefinite"/></path>'
         )
     # cube
     return (

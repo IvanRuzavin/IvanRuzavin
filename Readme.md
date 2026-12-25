@@ -28,7 +28,7 @@ At [MikroE](https://www.mikroe.com) I work on [mikroSDK](https://github.com/Mikr
 - 🧩 **Multi-vendor bring-up:** Arm Cortex-M (M0 → M85), RISC-V, PIC/dsPIC/PIC32, AVR, Renesas RX and RL78
 - 🏗️ **SDK infrastructure:** portable HALs, code generated from a hardware database, CI pipelines that build and release thousands of MCU packages
 - 🔌 **Drivers & middleware:** TinyUSB, CycloneTCP Ethernet, multi-architecture CAN, DMA
-- 🦀 **Side quests:** an embedded Rust SDK and a VS Code environment for C/Rust on MikroE hardware
+- 🦀 **Side quests:** an embedded Rust SDK and a VS Code environment for C/Rust on MikroE hardware, Click boards on Zephyr, and gadgets for home that talk to each other
 
 <div align="center">
 
@@ -41,7 +41,7 @@ At [MikroE](https://www.mikroe.com) I work on [mikroSDK](https://github.com/Mikr
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/numbers_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/numbers_light.svg">
-  <img src="assets/numbers_dark.svg" width="100%" alt="22 vendors, 8 architectures, 12.5k MCUs, 3.5k+ commits">
+  <img src="assets/numbers_dark.svg" width="100%" alt="22 vendors, 8 architectures, 13.3k MCUs, 3.5k+ commits">
 </picture>
 
 <sub>Vendor, architecture and MCU numbers are generated weekly from <a href="https://github.com/MikroElektronika/core_packages">core_packages</a>.</sub>
@@ -54,22 +54,22 @@ At [MikroE](https://www.mikroe.com) I work on [mikroSDK](https://github.com/Mikr
 
 <table align="center">
 <tr><th>Vendor</th><th>Families</th></tr>
-<tr><td align="center"><img src="vendors/stm32.png" width="120"></td><td><b>STMicroelectronics</b><br>Low-performance: STM32F0x, STM32F1x, STM32F3x, STM32L0x, STM32L1x, STM32C0x<br>High-performance: STM32F4x, STM32F7x, STM32L4x, STM32H5x, STM32H7x</td></tr>
-<tr><td align="center"><img src="vendors/renesas.png" width="120"></td><td><b>Renesas Electronics</b><br>RA low-performance: RA0E2, RA0L1, RA2E3, RA2L2, RA2T1, RA4C1, RA4L1, RA4M1, RA4M3, RA6M3<br>RA high-performance: RA6M5, RA8D1, RA8D2, RA8E1, RA8E2, RA8M1, RA8M2, RA8P1, RA8T1, RA8T2<br>Also: RX family, RL78 family</td></tr>
+<tr><td align="center"><img src="vendors/stm32.png" width="120"></td><td><b>STMicroelectronics</b><br>Low-performance: STM32F0x, STM32F1x, STM32F3x, STM32L0x, STM32L1x, STM32C0x<br>High-performance: STM32F4x, STM32F7x, STM32L4x, STM32L5x, STM32H5x, STM32H7x, STM32U5x<br>Ultra-low-power and wireless: STM32U0x, STM32U3x, STM32WLx</td></tr>
+<tr><td align="center"><img src="vendors/renesas.png" width="120"></td><td><b>Renesas Electronics</b><br>RA low-performance: RA0E2, RA0L1, RA2E3, RA2L2, RA2T1, RA4C1, RA4L1, RA4M1, RA4M3, RA6M3<br>RA high-performance: RA6B1, RA6M5, RA8D1, RA8D2, RA8E1, RA8E2, RA8M1, RA8M2, RA8P1, RA8T1, RA8T2<br>Also: RX family, RL78 family</td></tr>
 <tr><td align="center"><img src="vendors/microchip.png" width="90"></td><td><b>Microchip</b><br>dsPIC30, PIC24, dsPIC33, PIC18, AVR, ATMEGA, ATSAM, PIC32MX, PIC32MZ, PIC32C, PIC32CX (dual-core)</td></tr>
-<tr><td align="center"><img src="vendors/nxp.png" width="120"></td><td><b>NXP</b><br>MK1x–MK8x, MKV, MKL, MKE, MKW, K32L, MCX and LPC families</td></tr>
-<tr><td align="center"><img src="vendors/gd32vf103.png" width="70"></td><td><b>GigaDevice</b><br>GD32C1, GD32C2, GD32E1, GD32E2, GD32E5, GD32F1, GD32F2, GD32F3, GD32F4, GD32F5<br>GD32G5, GD32H7, GD32L2, GD32VF, GD32VW, GD32W5</td></tr>
-<tr><td align="center"><img src="vendors/toshiba.png" width="120"></td><td><b>Toshiba</b><br>TMPM3, TMPM4K, TMPM4L</td></tr>
+<tr><td align="center"><img src="vendors/nxp.png" width="120"></td><td><b>NXP</b><br>MK1x–MK8x, MKV, MKL, MKE, MKW, K32L, MCX A, MCX C and LPC families</td></tr>
+<tr><td align="center"><img src="vendors/gd32vf103.png" width="70"></td><td><b>GigaDevice</b><br>GD32A1, GD32A4, GD32A5, GD32C1, GD32C2, GD32E1, GD32E2, GD32E5, GD32F1, GD32F2, GD32F3, GD32F4, GD32F5<br>GD32EPRT, GD32G5, GD32H7, GD32L2, GD32M5, GD32VF, GD32VW, GD32W5</td></tr>
+<tr><td align="center"><img src="vendors/toshiba.png" width="120"></td><td><b>Toshiba</b><br>TMPM0, TMPM3, TMPM4</td></tr>
 <tr><td align="center"><img src="vendors/infineon.png" width="120"></td><td><b>Infineon</b><br>PSoC 4, FM0, FM3, FM4, XMC1, XMC4</td></tr>
 <tr><td align="center"><img src="vendors/nuvoton.png" width="120"></td><td><b>Nuvoton</b><br>M02x, M04x, M05x, M09x, M2x, M4x, M5x (Cortex-M55), MINI, Nano, NUC</td></tr>
 <tr><td align="center"><img src="vendors/ti.png" width="70"></td><td><b>Texas Instruments</b><br>TM4C123x, TM4C129x, MSPM0Lx, MSPM0Cx, MSPM0Gx, MSP432</td></tr>
 <tr><td align="center"><img src="vendors/adi.png" width="120"></td><td><b>Analog Devices</b><br>MAX32690</td></tr>
-<tr><td align="center"><b>Silicon Labs</b></td><td>EFM32 (Gecko series), EFR32 BG/FG/MG/SG/ZG, BGM / MGM modules</td></tr>
-<tr><td align="center"><b>Holtek</b></td><td>HT32F0–F6, HT32L5–L6, HT50F/L</td></tr>
-<tr><td align="center"><b>Artery</b></td><td>AT32F4xx, AT32F0/L0, AT32A4, AT32M4, AT32WB</td></tr>
-<tr><td align="center"><b>ABOV</b></td><td>A31C/G/L/M/S/T, A33G/M, A34G/L/M</td></tr>
-<tr><td align="center"><b>MindMotion</b></td><td>MM32F, MM32L, MM32P, MM32W, MM32SPIN</td></tr>
-<tr><td align="center"><b>Geehy</b></td><td>APM32F0/F1/F4, APM32E, APM32A, APM32M</td></tr>
+<tr><td align="center"><b>Silicon Labs</b></td><td>EFM32 (Gecko series), EFR32 BG/FG/MG/SG/ZG, SiMG301 / SiBG301, BGM / MGM / FGM / ZGM / WGM modules</td></tr>
+<tr><td align="center"><b>Holtek</b></td><td>HT32F0–F7, HT32L5–L6, HT50F/L</td></tr>
+<tr><td align="center"><b>Artery</b></td><td>AT32F4xx, AT32F6xx, AT32F0/L0, AT32A4, AT32M4, AT32WB</td></tr>
+<tr><td align="center"><b>ABOV</b></td><td>A31C/G/L/M/R/S/T, A33G/M, A34G/L/M, AC30M, AC33M</td></tr>
+<tr><td align="center"><b>MindMotion</b></td><td>MM32F, MM32G, MM32L, MM32P, MM32W, MM32SPIN</td></tr>
+<tr><td align="center"><b>Geehy</b></td><td>APM32F0/F1/F4, APM32E, APM32A, APM32M, APM32S, G32F, G32M</td></tr>
 <tr><td align="center"><b>HDSC</b></td><td>HC32F0–F4, HC32L0–L1, HC32M1</td></tr>
 <tr><td align="center"><b>CMSemicon</b></td><td>CMS32C/F/L/M, BAT32A/G/W</td></tr>
 <tr><td align="center"><b>Sonix</b></td><td>SN32F1, SN32F2, SN32F7, SN32F8</td></tr>
@@ -156,6 +156,10 @@ At [MikroE](https://www.mikroe.com) I work on [mikroSDK](https://github.com/Mikr
 
 <a href="https://github.com/MikroElektronika/mikrosdk_v2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_mikrosdk_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_mikrosdk_light.svg"><img src="assets/repo_mikrosdk_dark.svg" width="49%" alt="mikroSDK v2"></picture></a>
 <a href="https://github.com/MikroElektronika/core_packages"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_core_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_core_light.svg"><img src="assets/repo_core_dark.svg" width="49%" alt="CORE packages"></picture></a>
+<a href="https://github.com/IvanRuzavin/SoVa_DigiFrame"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_digiframe_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_digiframe_light.svg"><img src="assets/repo_digiframe_dark.svg" width="49%" alt="SoVa DigiFrame"></picture></a>
+<a href="https://github.com/IvanRuzavin/VoiceCommander"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_voice_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_voice_light.svg"><img src="assets/repo_voice_dark.svg" width="49%" alt="VoiceCommander"></picture></a>
+<a href="https://github.com/IvanRuzavin/Clickable_Zephyr"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_zephyr_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_zephyr_light.svg"><img src="assets/repo_zephyr_dark.svg" width="49%" alt="Clickable Zephyr"></picture></a>
+<a href="https://github.com/IvanRuzavin/SoVa_Mobile_App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_sova_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_sova_light.svg"><img src="assets/repo_sova_dark.svg" width="49%" alt="SoVa App"></picture></a>
 <a href="https://github.com/IvanRuzavin/Computer_Vision"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_vision_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_vision_light.svg"><img src="assets/repo_vision_dark.svg" width="49%" alt="Computer Vision"></picture></a>
 <a href="https://github.com/IvanRuzavin/Computer_Graphics"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo_graphics_dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repo_graphics_light.svg"><img src="assets/repo_graphics_dark.svg" width="49%" alt="Computer Graphics"></picture></a>
 
